@@ -54,7 +54,7 @@ Tagging is the part that compounds. Every annotation a user adds makes the libra
 ## Status
 
 
-Early build. Working demo available — see the team channel for the current link.
+Early build. Still its work in progress.
 
 ---
 
@@ -81,7 +81,6 @@ Setup instructions to follow. Document here:
 ## Repository structure
 
 ```
-/
 ├── indexing/     # Reference image capture and indexing pipeline
 ├── search/       # Query handling and ranking
 ├── web/          # Front end

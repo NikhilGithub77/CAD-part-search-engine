@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment / secrets — NEVER commit these
+.env
+.env.local
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# The screenshot index is data, not code
+sample-screenshots/*
+!sample-screenshots/README.md
+
+# Generated / local-only
+snapshots/
+00_INDEX_SCREENSHOTS/
+_diagnostics/
+*.exe

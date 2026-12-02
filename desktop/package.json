@@ -1,0 +1,48 @@
+{
+  "name": "creo-part-finder-desktop",
+  "version": "0.7.5",
+  "private": true,
+  "description": "Electron desktop shell that packages the Creo part-search app as a Windows .exe.",
+  "author": "SharkNinja",
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "stage": "node scripts/stage.mjs",
+    "start": "electron .",
+    "dist": "node scripts/stage.mjs && electron-builder --win && node scripts/archive.cjs"
+  },
+  "devDependencies": {
+    "electron": "43.3.0",
+    "electron-builder": "26.15.7"
+  },
+  "build": {
+    "appId": "com.sharkninja.creopartfinder",
+    "productName": "PartFinder",
+    "directories": {
+      "output": "release"
+    },
+    "afterPack": "./scripts/afterPack.cjs",
+    "files": [
+      "main.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "staged/server",
+        "to": "server",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

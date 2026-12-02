@@ -1,0 +1,8 @@
+{
+  "name": "creo-part-search",
+  "private": true,
+  "description": "PartFinder — natural-language Creo part search (web + server + desktop). Root holds project-wide scripts only; each app has its own package.json.",
+  "scripts": {
+    "snapshot": "node scripts/snapshot.mjs"
+  }
+}

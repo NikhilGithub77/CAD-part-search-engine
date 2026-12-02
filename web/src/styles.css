@@ -1,0 +1,129 @@
+/* Ported from the Figma "PartFinder / CREO" prototype. Dark, single-theme,
+   Inter + JetBrains Mono. (The Figma export's Tailwind import is unused — the
+   whole design is inline styles + these variables/animations — so we don't
+   pull Tailwind in.) Google Fonts load over the network in dev; if offline it
+   falls back to the system sans/mono. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #161616;
+  --bg-panel: #1e1e1e;
+  --bg-raised: #272727;
+  --bg-active: #333333;
+  --fg: #e8e8e8;
+  --fg-dim: #9a9a9a;
+  --fg-faint: #4a4a4a;
+  --orange: #f97316;
+  --orange-dim: rgba(249, 115, 22, 0.14);
+  --orange-ring: rgba(249, 115, 22, 0.38);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45, 212, 191, 0.12);
+  --teal-ring: rgba(45, 212, 191, 0.32);
+  --green: #4ade80;
+  --red: #f87171;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-mid: rgba(255, 255, 255, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+input,
+textarea {
+  user-select: text;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fg-faint);
+  border-radius: 3px;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.log-in {
+  animation: fadeIn 0.15s ease forwards;
+}
+.blink {
+  animation: blink 1s step-end infinite;
+}
+.pulse {
+  animation: pulse 1.4s ease-in-out infinite;
+}

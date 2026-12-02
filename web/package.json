@@ -1,0 +1,27 @@
+{
+  "name": "creo-part-search-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Front end for the Creo natural-language part search.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.7.2",
+    "vite": "7.3.6"
+  }
+}
